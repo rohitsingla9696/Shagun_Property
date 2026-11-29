@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shagun Properties & Builders|  Estate in Jaipur</title>
+  <!-- Tailwind CSS via CDN for zero-setup styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- STICKY NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-lg bg-amber-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md">S</div>
+        <div>
+          <span class="block font-extrabold text-lg text-slate-900 leading-none">SHAGUN</span>
+          <span class="text-xs font-semibold tracking-wider text-amber-600 uppercase">Properties & Builders</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#properties" class="hover:text-amber-600 transition">Featured Properties</a>
+        <a href="#services" class="hover:text-amber-600 transition">Services</a>
+        <a href="#calculator" class="hover:text-amber-600 transition">EMI Calculator</a>
+        <a href="#about" class="hover:text-amber-600 transition">Why Shagun</a>
+        <a href="#contact" class="hover:text-amber-600 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+919571596542" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-amber-600">
+          📞 +91 9571596542
+        </a>
+        <a href="#contact" class="bg-slate-900 hover:bg-amber-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition shadow-sm">
+          Book Site Visit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative bg-slate-900 text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-slate-900/60"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div class="max-w-2xl">
+        <span class="inline-block bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-6">
+          Serving Jaipur & Pan-India Since 2006
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+          Verified Properties. <span class="text-amber-400">Transparent</span> Deals.
+        </h1>
+        <p class="text-lg text-slate-300 mb-8 leading-relaxed">
+          From luxury villas in Vaishali Nagar to high-yield commercial spaces and industrial plots—find JDA-approved, legally vetted real estate with end-to-end documentation support.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#properties" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-7 py-3.5 rounded-lg transition shadow-lg">
+            Explore Properties
+          </a>
+          <a href="https://wa.me/919571596542?text=Hi%20Shagun%20Properties,%20I%20am%20looking%20for%20a%20property." target="_blank" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-lg transition">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- TRUST METRICS BAR -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-white/15">
+        <div>
+          <p class="text-3xl font-extrabold text-amber-400">20+ Yrs</p>
+          <p class="text-sm text-slate-300 mt-1">Market Experience</p>
+        </div>
+        <div>
+          <p class="text-3xl font-extrabold text-amber-400">3,500+</p>
+          <p class="text-sm text-slate-300 mt-1">Happy Families & Clients</p>
+        </div>
+        <div>
+          <p class="text-3xl font-extrabold text-amber-400">2,500+</p>
+          <p class="text-sm text-slate-300 mt-1">Verified Deals Closed</p>
+        </div>
+        <div>
+          <p class="text-3xl font-extrabold text-amber-400">100%</p>
+          <p class="text-sm text-slate-300 mt-1">Clear Title & JDA Vetted</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROPERTIES WITH LIVE FILTERING -->
+  <section id="properties" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Curated Listings</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Featured Properties in Jaipur</h2>
+      </div>
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button onclick="filterProperties('all')" class="filter-btn active bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">All</button>
+        <button onclick="filterProperties('residential')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Residential</button>
+        <button onclick="filterProperties('commercial')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Commercial</button>
+        <button onclick="filterProperties('industrial')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Industrial & Plots</button>
+      </div>
+    </div>
+
+    <!-- Property Grid (Populated via JS for easy editing) -->
+    <div id="property-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">What We Do</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">End-to-End Real Estate Solutions</h2>
+        <p class="text-slate-600 mt-3">From property shortlisting and legal title verification to turnkey construction and registry closure.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">🏠</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Residential Sales</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Luxury triplex villas, independent bungalows, JDA plots, and modern apartments across prime Jaipur locations.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">🏢</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Commercial Leasing</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">High-footfall retail showrooms, corporate office spaces, and pre-leased assets for national brands.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">🏗️</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Turnkey Construction</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Custom residential and commercial construction with strict quality control and on-time delivery.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-500 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">⚖️</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Legal Due Diligence</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Complete title verification, JDA approval checks, encumbrance certificates, and registry assistance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE HOME LOAN EMI CALCULATOR -->
+  <section id="calculator" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white grid lg:grid-cols-2 gap-10 items-center shadow-xl">
+      <div>
+        <span class="text-amber-400 font-bold text-sm uppercase tracking-wider">Smart Planning</span>
+        <h2 class="text-3xl font-extrabold mt-1 mb-4">Home Loan EMI Calculator</h2>
+        <p class="text-slate-300 text-sm mb-8">Estimate your monthly installment instantly before shortlisting your property.</p>
+
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-2">
+              <span>Loan Amount</span>
+              <span class="text-amber-400" id="loan-amount-label">₹ 75,00,000</span>
+            </div>
+            <input type="range" id="loan-amount" min="1000000" max="50000000" step="500000" value="7500000" oninput="calculateEMI()" class="w-full accent-amber-500 cursor-pointer">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-2">
+              <span>Interest Rate (% p.a.)</span>
+              <span class="text-amber-400" id="interest-rate-label">8.5%</span>
+            </div>
+            <input type="range" id="interest-rate" min="6.5" max="14" step="0.1" value="8.5" oninput="calculateEMI()" class="w-full accent-amber-500 cursor-pointer">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-2">
+              <span>Tenure (Years)</span>
+              <span class="text-amber-400" id="loan-tenure-label">20 Years</span>
+            </div>
+            <input type="range" id="loan-tenure" min="5" max="30" step="1" value="20" oninput="calculateEMI()" class="w-full accent-amber-500 cursor-pointer">
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-8 text-center">
+        <p class="text-slate-400 text-sm uppercase tracking-wider font-semibold">Estimated Monthly EMI</p>
+        <p class="text-4xl sm:text-5xl font-extrabold text-amber-400 my-3" id="emi-result">₹ 65,087</p>
+        <div class="grid grid-cols-2 gap-4 pt-6 mt-6 border-t border-slate-700 text-sm">
+          <div>
+            <p class="text-slate-400">Total Interest</p>
+            <p class="font-bold text-white mt-1" id="total-interest">₹ 81,20,819</p>
+          </div>
+          <div>
+            <p class="text-slate-400">Total Payable</p>
+            <p class="font-bold text-white mt-1" id="total-payment">₹ 1,56,20,819</p>
+          </div>
+        </div>
+        <a href="#contact" class="mt-8 inline-block w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-lg transition">
+          Get Pre-Approved Loan Assistance
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & LEAD CAPTURE SECTION -->
+  <section id="contact" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+      <div>
+        <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Get In Touch</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1 mb-4">Visit Our Jaipur Office or Schedule a Callback</h2>
+        <p class="text-slate-600 mb-8">Looking to buy, sell, lease, or construct? Connect directly with our senior property consultants.</p>
+
+        <div class="space-y-5 text-sm">
+          <div class="flex items-start gap-4">
+            <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">📍</span>
+            <div>
+              <p class="font-bold text-slate-900">Office Address</p>
+              <p class="text-slate-600">SEZ - D Block, Near Tilawas, Jaipur, Rajasthan, 302026</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">📞</span>
+            <div>
+              <p class="font-bold text-slate-900">Direct Phone</p>
+              <p class="text-slate-600">+91 9571596542</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">✉️</span>
+            <div>
+              <p class="font-bold text-slate-900">Email</p>
+              <p class="text-slate-600">shagunproperties8@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant WhatsApp Lead Form -->
+      <form onsubmit="sendWhatsAppInquiry(event)" class="bg-slate-50 p-8 rounded-2xl border border-slate-200 space-y-4">
+        <h3 class="text-xl font-bold text-slate-900 mb-2">Request Property Details</h3>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name *</label>
+          <input type="text" id="lead-name" required placeholder="e.g., Name Surname" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-amber-500">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone Number *</label>
+            <input type="tel" id="lead-phone" required placeholder="+91 91XXX XXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Requirement</label>
+            <select id="lead-type" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-amber-500 bg-white">
+              <option>Buy Residential Villa / Flat</option>
+              <option>Buy JDA Approved Plot</option>
+              <option>Commercial Showroom / Office</option>
+              <option>Industrial Land / Warehouse</option>
+              <option>Turnkey Construction</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Preferred Location / Budget</label>
+          <textarea id="lead-msg" rows="3" placeholder="e.g., 4 BHK Villa in Vaishali Nagar around ₹1.5 Cr" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-slate-900 hover:bg-amber-600 text-white font-bold py-3.5 rounded-lg transition shadow">
+          Send Inquiry via WhatsApp →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-10 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p>© 2026 Shagun Properties & Builders, Jaipur. All Rights Reserved.</p>
+      <p>Mon – Sat: 9:00 AM – 7:00 PM</p>
+    </div>
+  </footer>
+
+  <!-- EASY-TO-EDIT JAVASCRIPT DATA & LOGIC -->
+  <script src="script.js"></script>
+</body>
+</html>
