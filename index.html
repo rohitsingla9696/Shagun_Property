@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shagun Properties & Builders|  Estate in Jaipur</title>
+  <title>Shagun Properties & Builders | Real Estate in Jaipur</title>
+
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23d97706'/><text x='50' y='68' font-size='55' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>S</text></svg>" />
-  <!-- Tailwind CSS via CDN for zero-setup styling -->
+
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +20,7 @@
   <!-- STICKY NAVIGATION -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
         <div class="w-10 h-10 rounded-lg bg-amber-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md">S</div>
         <div>
           <span class="block font-extrabold text-lg text-slate-900 leading-none">SHAGUN</span>
@@ -26,6 +28,7 @@
         </div>
       </a>
 
+      <!-- DESKTOP NAV -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
         <a href="#properties" class="hover:text-amber-600 transition">Featured Properties</a>
         <a href="#services" class="hover:text-amber-600 transition">Services</a>
@@ -34,14 +37,62 @@
         <a href="#contact" class="hover:text-amber-600 transition">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <!-- RIGHT ACTIONS + MOBILE HAMBURGER BUTTON -->
+      <div class="flex items-center gap-2 sm:gap-3">
         <a href="tel:+919571596542" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-amber-600">
           📞 +91 9571596542
         </a>
-        <a href="#contact" class="bg-slate-900 hover:bg-amber-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition shadow-sm">
+        <a href="#contact" class="bg-slate-900 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-5 py-2.5 rounded-lg transition shadow-sm">
           Book Site Visit
         </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          onclick="toggleMobileMenu()"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-300 text-slate-800 hover:bg-slate-100 transition"
+        >
+          <!-- Hamburger Icon -->
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- Close (X) Icon -->
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <!-- MOBILE DROPDOWN MENU -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 shadow-lg">
+      <nav class="flex flex-col px-4 py-4 space-y-1 text-base font-semibold text-slate-700">
+        <a href="#properties" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">
+          Featured Properties
+        </a>
+        <a href="#services" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">
+          Services
+        </a>
+        <a href="#calculator" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">
+          EMI Calculator
+        </a>
+        <a href="#about" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">
+          Why Shagun
+        </a>
+        <a href="#contact" onclick="closeMobileMenu()" class="py-2.5 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">
+          Contact
+        </a>
+
+        <div class="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2">
+          <a href="tel:+919571596542" class="py-2.5 px-3 rounded-lg bg-slate-100 text-slate-900 font-bold text-sm text-center">
+            📞 Call +91 9571596542
+          </a>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -65,14 +116,14 @@
           <a href="#properties" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-7 py-3.5 rounded-lg transition shadow-lg">
             Explore Properties
           </a>
-          <a href="https://wa.me/919571596542?text=Hi%20Shagun%20Properties,%20I%20am%20looking%20for%20a%20property." target="_blank" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-lg transition">
+          <a href="https://wa.me/919571596542?text=Hi%20Shagun%20Properties,%20I%20am%20looking%20for%20a%20property." target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-lg transition">
             Chat on WhatsApp
           </a>
         </div>
       </div>
 
       <!-- TRUST METRICS BAR -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-white/15">
+      <div id="about" class="scroll-mt-24 grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-white/15">
         <div>
           <p class="text-3xl font-extrabold text-amber-400">20+ Yrs</p>
           <p class="text-sm text-slate-300 mt-1">Market Experience</p>
@@ -94,7 +145,7 @@
   </section>
 
   <!-- FEATURED PROPERTIES WITH LIVE FILTERING -->
-  <section id="properties" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="properties" class="scroll-mt-24 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
       <div>
         <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Curated Listings</span>
@@ -102,19 +153,19 @@
       </div>
       <!-- Filter Buttons -->
       <div class="flex flex-wrap gap-2" id="filter-buttons">
-        <button onclick="filterProperties('all')" class="filter-btn active bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">All</button>
-        <button onclick="filterProperties('residential')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Residential</button>
-        <button onclick="filterProperties('commercial')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Commercial</button>
-        <button onclick="filterProperties('industrial')" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Industrial & Plots</button>
+        <button type="button" onclick="filterProperties('all', this)" class="filter-btn active bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">All</button>
+        <button type="button" onclick="filterProperties('residential', this)" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Residential</button>
+        <button type="button" onclick="filterProperties('commercial', this)" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Commercial</button>
+        <button type="button" onclick="filterProperties('industrial', this)" class="filter-btn bg-white text-slate-700 border border-slate-200 hover:border-amber-500 px-4 py-2 rounded-lg text-sm font-semibold transition">Industrial & Plots</button>
       </div>
     </div>
 
-    <!-- Property Grid (Populated via JS for easy editing) -->
+    <!-- Property Grid -->
     <div id="property-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
   </section>
 
   <!-- SERVICES SECTION -->
-  <section id="services" class="py-20 bg-white border-y border-slate-200">
+  <section id="services" class="scroll-mt-24 py-20 bg-white border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14">
         <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">What We Do</span>
@@ -151,7 +202,7 @@
   </section>
 
   <!-- INTERACTIVE HOME LOAN EMI CALCULATOR -->
-  <section id="calculator" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="calculator" class="scroll-mt-24 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white grid lg:grid-cols-2 gap-10 items-center shadow-xl">
       <div>
         <span class="text-amber-400 font-bold text-sm uppercase tracking-wider">Smart Planning</span>
@@ -206,7 +257,7 @@
   </section>
 
   <!-- CONTACT & LEAD CAPTURE SECTION -->
-  <section id="contact" class="py-20 bg-white border-t border-slate-200">
+  <section id="contact" class="scroll-mt-24 py-20 bg-white border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
       <div>
         <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Get In Touch</span>
@@ -282,7 +333,7 @@
     </div>
   </footer>
 
-  <!-- EASY-TO-EDIT JAVASCRIPT DATA & LOGIC -->
+  <!-- JAVASCRIPT DATA & LOGIC -->
   <script src="script.js"></script>
 </body>
 </html>
